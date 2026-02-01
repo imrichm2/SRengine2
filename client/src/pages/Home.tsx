@@ -28,6 +28,9 @@ export default function Home() {
                     <Button variant="ghost">Admin</Button>
                   </Link>
                 )}
+                <Link href="/profile">
+                  <Button variant="ghost">Profile</Button>
+                </Link>
               </>
             ) : (
               <a href={getLoginUrl()}>

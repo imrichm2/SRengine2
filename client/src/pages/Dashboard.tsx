@@ -124,9 +124,11 @@ export default function Dashboard() {
             </div>
           </Link>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">
-              {user?.name || user?.email}
-            </span>
+            <Link href="/profile">
+              <Button variant="ghost" size="sm">
+                {user?.name || user?.email}
+              </Button>
+            </Link>
             {user?.role === "admin" && (
               <Link href="/admin">
                 <Button variant="outline" size="sm">Admin Panel</Button>

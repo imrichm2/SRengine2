@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import AnalysisDetail from "./pages/AnalysisDetail";
 import AdminPanel from "./pages/AdminPanel";
+import Profile from "./pages/Profile";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path={"/dashboard"} component={Dashboard} />
       <Route path={"/analysis/:id"} component={AnalysisDetail} />
       <Route path={"/admin"} component={AdminPanel} />
+      <Route path="/profile" component={Profile} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>
