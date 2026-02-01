@@ -9,6 +9,7 @@ import { invokeLLM } from "./_core/llm";
 import * as db from "./db";
 import * as cisManager from "./cisStateManager";
 import { Prompt } from "../drizzle/schema";
+import { getAutomationRiskData, getIndustryTrends } from "./laborDataService";
 
 /**
  * Execute the complete 7-pass analysis for a resume
@@ -103,10 +104,17 @@ async function executePass(
   // Build context from previous passes
   const previousContext = cisManager.buildPassContext(cisState, passNumber);
 
+  // RAG: Retrieve grounded labor market data for relevant passes
+  let groundedData = "";
+  if (passNumber === 2 || passNumber === 3 || passNumber === 4 || passNumber === 5) {
+    groundedData = await retrieveGroundedData(cisState, passNumber);
+  }
+
   // Interpolate variables in the user prompt template
   const userPromptText = interpolatePrompt(prompt.userPromptTemplate, {
     resumeText,
     previousContext,
+    groundedData,
   });
 
   // Call LLM with structured output
@@ -321,4 +329,141 @@ function getPassSchema(passNumber: number): any {
   };
 
   return schemas[passNumber] || {};
+}
+
+/**
+ * Retrieve grounded labor market data from external sources (RAG architecture)
+ * This prevents AI hallucinations by providing real data
+ */
+async function retrieveGroundedData(cisState: any, passNumber: number): Promise<string> {
+  try {
+    // Extract job title and industry from pass 1 and 2 data
+    const pass1Data = cisState.pass1Data ? JSON.parse(cisState.pass1Data) : null;
+    const pass2Data = cisState.pass2Data ? JSON.parse(cisState.pass2Data) : null;
+    
+    // Determine current role and industry
+    let currentRole = "Unknown";
+    let currentIndustry = "General";
+    
+    if (pass2Data?.roles && pass2Data.roles.length > 0) {
+      currentRole = pass2Data.roles[0]; // Most recent role
+    }
+    
+    if (pass2Data?.industries && pass2Data.industries.length > 0) {
+      currentIndustry = pass2Data.industries[0]; // Primary industry
+    }
+    
+    // Fetch grounded automation risk data
+    const automationData = await getAutomationRiskData(currentRole, currentIndustry);
+    const industryTrends = await getIndustryTrends(currentIndustry);
+    
+    // Format data based on pass number
+    switch (passNumber) {
+      case 2: // Experience Analysis
+        return formatExperienceGroundedData(automationData);
+      
+      case 3: // AI-Readiness Assessment
+        return formatAIReadinessGroundedData(automationData, industryTrends);
+      
+      case 4: // Gap Analysis
+        return formatGapAnalysisGroundedData(automationData);
+      
+      case 5: // Industry Trends
+        return formatIndustryTrendsGroundedData(automationData, industryTrends);
+      
+      default:
+        return "";
+    }
+  } catch (error) {
+    console.error(`[RAG] Failed to retrieve grounded data for pass ${passNumber}:`, error);
+    return "[Note: External labor market data unavailable for this analysis]";
+  }
+}
+
+/**
+ * Format grounded data for Experience Analysis (Pass 2)
+ */
+function formatExperienceGroundedData(data: any): string {
+  return `
+## GROUNDED LABOR MARKET DATA (Source: ${data.dataSource})
+**Last Updated:** ${new Date(data.lastUpdated).toLocaleDateString()}
+
+**Role:** ${data.jobTitle}
+**Industry:** ${data.industry}
+**Automation Risk Score:** ${data.automationRiskScore}% (${data.riskLevel})
+
+**Tasks Most Vulnerable to Automation:**
+${data.tasksAtRisk.map((t: any) => `- ${t.task} (${t.automationProbability}% probability via ${t.aiCapability})`).join('\n')}
+
+**Tasks Resistant to Automation:**
+${data.tasksResistant.map((t: any) => `- ${t.task} (Human advantage: ${t.humanAdvantage})`).join('\n')}
+
+**IMPORTANT:** Use this data as factual grounding. Do not invent statistics.
+`;
+}
+
+/**
+ * Format grounded data for AI-Readiness Assessment (Pass 3)
+ */
+function formatAIReadinessGroundedData(data: any, trends: any): string {
+  return `
+## GROUNDED AI AUTOMATION RISK DATA (Source: ${data.dataSource})
+
+**Automation Risk Score:** ${data.automationRiskScore}% (${data.riskLevel})
+**Industry AI Adoption Rate:** ${trends.aiAdoptionRate}%
+
+**Skills Under Threat (Next 1-5 Years):**
+${data.skillsUnderThreat.map((s: any) => `- ${s.skill}: ${s.threatLevel}% threat level (${s.timeframe})`).join('\n')}
+
+**AI-Proof Skills (Growing Demand):**
+${data.aiProofSkills.map((s: any) => `- ${s.skill}: +${s.demandGrowth}% demand growth (${s.reasoning})`).join('\n')}
+
+**Calculate the AI-Readiness Score (0-100) based on:**
+1. Proportion of AI-proof skills possessed (from Pass 1)
+2. Current role's automation risk (${data.automationRiskScore}%)
+3. Industry AI adoption rate (${trends.aiAdoptionRate}%)
+
+**Formula Guidance:** Higher scores = more prepared for AI era
+`;
+}
+
+/**
+ * Format grounded data for Gap Analysis (Pass 4)
+ */
+function formatGapAnalysisGroundedData(data: any): string {
+  return `
+## GROUNDED CAREER PIVOT DATA
+
+**Reachable Pivot Roles (Lower Automation Risk):**
+${data.pivotRoles.map((r: any) => 
+  `- ${r.title} (${r.industry})\n  * Automation Risk: ${r.automationRisk}% (vs current ${data.automationRiskScore}%)\n  * Skills Overlap: ${r.skillsOverlap}%\n  * Salary Range: ${r.salaryRange}`
+).join('\n\n')}
+
+**Skills to Develop for Pivot:**
+Identify gaps between user's current skills (Pass 1) and requirements for these pivot roles.
+`;
+}
+
+/**
+ * Format grounded data for Industry Trends (Pass 5)
+ */
+function formatIndustryTrendsGroundedData(data: any, trends: any): string {
+  return `
+## GROUNDED INDUSTRY OUTLOOK (${data.industry})
+
+**Industry Growth Rate:** ${trends.growthRate}% annually
+**AI Adoption Rate:** ${trends.aiAdoptionRate}%
+
+**Emerging Opportunities:**
+${trends.emergingOpportunities.map((o: string) => `- ${o}`).join('\n')}
+
+**Declining Areas:**
+${trends.decliningAreas.map((d: string) => `- ${d}`).join('\n')}
+
+**Automation Impact on Current Role:**
+- Current Risk: ${data.automationRiskScore}% (${data.riskLevel})
+- Skills Under Threat: ${data.skillsUnderThreat.map((s: any) => s.skill).join(', ')}
+
+**Use this data to ground your trend analysis. Do not speculate beyond provided data.**
+`;
 }

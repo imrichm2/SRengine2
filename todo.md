@@ -70,3 +70,40 @@
 - [x] Show list of past analysis reports with status
 - [x] Add navigation link to profile from header
 - [x] Test profile page functionality
+
+## Production-Grade Enhancements (Inspired by AI Risk Analysis Document)
+
+### Phase 1: RAG Architecture & Data Grounding
+- [x] Create external labor data service (O*NET integration)
+- [x] Implement vector search for automation statistics
+- [x] Add dynamic data injection into prompts
+- [x] Create "Lighthouse Data" simulation layer
+- [x] Update prompt templates to use grounded data
+
+### Phase 2: Bias Prevention & Evaluation
+- [ ] Add constitutional AI prompting for bias prevention
+- [ ] Implement safety filters in LLM calls
+- [ ] Create golden dataset for evaluation
+- [ ] Add groundedness scoring to analysis results
+- [ ] Implement disclaimer system for career advice
+
+### Phase 3: Performance & Feedback
+- [ ] Add Redis caching layer for common analyses
+- [ ] Implement response caching by job title/industry
+- [ ] Create feedback system (thumbs up/down)
+- [ ] Add feedback logging to database
+- [ ] Implement streaming responses for better UX
+
+### Phase 4: Enhanced Analysis Features
+- [ ] Add "Reachable Pivot Roles" section
+- [ ] Implement "Skills Under Threat" vs "AI-Proof Skills" categorization
+- [ ] Add industry-specific risk scoring
+- [ ] Create detailed automation probability breakdown
+- [ ] Add learning resource recommendations
+
+## Prompt Registry Population
+- [x] Extract StayRelevant canonical system prompt from document
+- [x] Split into 7 focused analysis passes
+- [x] Create seed script for prompt registry
+- [x] Populate database with production-ready prompts
+- [x] Integrate RAG grounded data placeholders in prompts
