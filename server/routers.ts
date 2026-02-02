@@ -80,6 +80,22 @@ export const appRouter = router({
         }
         return prompt;
       }),
+
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        systemPrompt: z.string(),
+        userPromptTemplate: z.string(),
+        description: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updatePrompt(input.id, {
+          systemPrompt: input.systemPrompt,
+          userPromptTemplate: input.userPromptTemplate,
+          description: input.description,
+        });
+        return { success: true };
+      }),
   }),
 
   // ============= RESUME MANAGEMENT =============

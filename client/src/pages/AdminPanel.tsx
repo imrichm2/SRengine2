@@ -12,12 +12,15 @@ import { Brain, ArrowLeft, Plus, Edit, CheckCircle, Loader2 } from "lucide-react
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
+import { PromptEditModal } from "@/components/PromptEditModal";
 
 export default function AdminPanel() {
   const { user, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedPass, setSelectedPass] = useState<number>(1);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editingPromptId, setEditingPromptId] = useState<number | null>(null);
 
   if (!isAuthenticated || user?.role !== "admin") {
     setLocation("/");
@@ -240,7 +243,11 @@ export default function AdminPanel() {
                         {groupedPrompts[passNum].map((prompt) => (
                           <div
                             key={prompt.id}
-                            className="flex items-start justify-between p-4 border rounded-lg"
+                            className="flex items-start justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
+                            onClick={() => {
+                              setEditingPromptId(prompt.id);
+                              setEditModalOpen(true);
+                            }}
                           >
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
@@ -299,6 +306,13 @@ export default function AdminPanel() {
           )}
         </div>
       </main>
+      
+      {/* Prompt Edit Modal */}
+      <PromptEditModal
+        promptId={editingPromptId}
+        open={editModalOpen}
+        onOpenChange={setEditModalOpen}
+      />
     </div>
   );
 }

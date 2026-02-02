@@ -121,3 +121,10 @@
 - [x] Add description summaries to existing prompts in database
 - [x] Update AdminPanel to display prompt summaries on tiles
 - [x] Test updated UI in browser
+
+## Prompt Editing Modal
+- [x] Add backend API endpoints for getting and updating prompts
+- [x] Create PromptEditModal component with textarea fields
+- [x] Add click handler to prompt tiles to open edit modal
+- [x] Implement save functionality with validation
+- [x] Test editing and saving prompts through UI

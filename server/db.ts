@@ -139,6 +139,16 @@ export async function updatePromptStatus(id: number, status: "draft" | "staging"
   }).where(eq(prompts.id, id));
 }
 
+export async function updatePrompt(
+  id: number, 
+  updates: { systemPrompt?: string; userPromptTemplate?: string; description?: string | null }
+): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(prompts).set(updates).where(eq(prompts.id, id));
+}
+
 export async function getAllPrompts(): Promise<Prompt[]> {
   const db = await getDb();
   if (!db) return [];
