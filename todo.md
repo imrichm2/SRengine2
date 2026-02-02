@@ -167,3 +167,9 @@
 - [x] Add circular decorative elements to cards and sections
 - [x] Remove any remaining Meta references
 - [x] Test all pages for consistent branding
+
+## Brand Color Update
+- [x] Replace all green text with SR orange (#FC6A00)
+- [x] Replace all green icons with SR orange (#FC6A00)
+- [x] Update gradient references to use orange consistently
+- [x] Test all pages for color consistency

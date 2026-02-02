@@ -126,7 +126,7 @@ export default function Profile() {
             <Card>
               <CardHeader>
                 <CardDescription>Completed</CardDescription>
-                <CardTitle className="text-3xl text-green-600">{completedAnalyses}</CardTitle>
+                <CardTitle className="text-3xl text-[#FC6A00]">{completedAnalyses}</CardTitle>
               </CardHeader>
             </Card>
             <Card>

@@ -19,7 +19,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#CEFF6D]/20 via-white to-[#FC6A00]/20 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#FC6A00]/10 via-white to-[#FC6A00]/20 p-4">
       <div className="w-full max-w-md space-y-8">
         {/* Logo and Branding */}
         <div className="text-center space-y-4">
@@ -41,7 +41,7 @@ export default function Login() {
             {/* Features List */}
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#CEFF6D]/30 to-[#FC6A00]/30 flex items-center justify-center flex-shrink-0">
+                <div className="h-10 w-10 rounded-lg bg-[#FC6A00]/20 flex items-center justify-center flex-shrink-0">
                   <Brain className="h-5 w-5 text-[#FC6A00]" />
                 </div>
                 <div>
@@ -53,8 +53,8 @@ export default function Login() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="h-10 w-10 rounded-lg bg-green-100 flex items-center justify-center flex-shrink-0">
-                  <Zap className="h-5 w-5 text-green-600" />
+                <div className="h-10 w-10 rounded-lg bg-[#FC6A00]/10 flex items-center justify-center flex-shrink-0">
+                  <Zap className="h-5 w-5 text-[#FC6A00]" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-sm">AI-Readiness Score</h3>
@@ -78,7 +78,7 @@ export default function Login() {
             </div>
 
             {/* Sign In Button */}
-            <Button onClick={handleLogin} className="w-full bg-gradient-to-r from-[#CEFF6D] to-[#FC6A00] hover:from-[#CEFF6D]/90 hover:to-[#FC6A00]/90 text-gray-900 font-semibold shadow-lg" size="lg">
+            <Button onClick={handleLogin} className="w-full bg-[#FC6A00] hover:bg-[#FC6A00]/90 text-white font-semibold shadow-lg" size="lg">
               Continue to Sign In
             </Button>
 

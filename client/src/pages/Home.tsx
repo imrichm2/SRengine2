@@ -43,10 +43,10 @@ export default function Home() {
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         {/* Decorative Circles */}
-        <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-4 border-[#CEFF6D]/30 opacity-50"></div>
+        <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-4 border-[#FC6A00]/30 opacity-50"></div>
         <div className="absolute top-20 left-20 w-24 h-24 rounded-full border-2 border-[#FC6A00]/20 opacity-40"></div>
         <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full border-4 border-[#FC6A00]/30 opacity-50"></div>
-        <div className="absolute bottom-20 right-20 w-28 h-28 rounded-full border-2 border-[#CEFF6D]/20 opacity-40"></div>
+        <div className="absolute bottom-20 right-20 w-28 h-28 rounded-full border-2 border-[#FC6A00]/20 opacity-40"></div>
         
         <div className="container relative z-10">
           <div className="max-w-3xl mx-auto text-center space-y-6">
@@ -154,7 +154,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#CEFF6D] to-[#FC6A00] text-gray-900 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-r from-[#FC6A00] to-[#FC6A00] text-white relative overflow-hidden">
         {/* Decorative Circles */}
         <div className="absolute top-5 left-5 w-24 h-24 rounded-full border-2 border-white/30"></div>
         <div className="absolute top-10 left-10 w-16 h-16 rounded-full border border-white/20"></div>

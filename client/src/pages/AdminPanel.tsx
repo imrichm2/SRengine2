@@ -264,7 +264,7 @@ export default function AdminPanel() {
                                   {prompt.status}
                                 </Badge>
                                 {prompt.status === "production" && (
-                                  <CheckCircle className="h-4 w-4 text-green-500" />
+                                  <CheckCircle className="h-4 w-4 text-[#FC6A00]" />
                                 )}
                               </div>
                               <p className="text-sm text-muted-foreground">
