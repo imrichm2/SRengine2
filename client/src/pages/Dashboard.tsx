@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
 import { Brain, Upload, FileText, Clock, CheckCircle, XCircle, Loader2 } from "lucide-react";
+import { AnalysisProgressBar } from "@/components/AnalysisProgressBar";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
@@ -206,20 +207,13 @@ export default function Dashboard() {
                             </div>
                           </div>
                         </CardHeader>
-                        {analysis.status === "processing" && (
+                        {(analysis.status === "processing" || analysis.status === "completed") && (
                           <CardContent>
-                            <div className="space-y-2">
-                              <div className="flex justify-between text-sm">
-                                <span>Pass {analysis.currentPass} of 7</span>
-                                <span>{Math.round((analysis.currentPass / 7) * 100)}%</span>
-                              </div>
-                              <div className="w-full bg-secondary rounded-full h-2">
-                                <div
-                                  className="bg-primary h-2 rounded-full transition-all"
-                                  style={{ width: `${(analysis.currentPass / 7) * 100}%` }}
-                                />
-                              </div>
-                            </div>
+                            <AnalysisProgressBar 
+                              currentPass={analysis.currentPass}
+                              totalPasses={7}
+                              status={analysis.status}
+                            />
                           </CardContent>
                         )}
                       </Card>
