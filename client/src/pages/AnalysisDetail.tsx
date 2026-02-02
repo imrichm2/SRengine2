@@ -4,9 +4,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { trpc } from "@/lib/trpc";
-import { Brain, ArrowLeft, Loader2, CheckCircle, AlertCircle } from "lucide-react";
+import { Brain, ArrowLeft, Loader2, CheckCircle, AlertCircle, Download } from "lucide-react";
 import { Link, useParams, useLocation } from "wouter";
 import { Streamdown } from "streamdown";
+import { toast } from "sonner";
 
 export default function AnalysisDetail() {
   const { id } = useParams();
@@ -20,6 +21,38 @@ export default function AnalysisDetail() {
 
   const analysisId = parseInt(id || "0");
   const { data, isLoading, error } = trpc.analyses.getById.useQuery({ id: analysisId });
+  
+  const generatePDFMutation = trpc.analyses.generatePDF.useMutation({
+    onSuccess: (result) => {
+      // Convert base64 to blob and download
+      const byteCharacters = atob(result.pdfBase64);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: 'application/pdf' });
+      
+      // Create download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `career-analysis-${analysisId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      
+      toast.success('PDF report downloaded successfully');
+    },
+    onError: (error) => {
+      toast.error(`Failed to generate PDF: ${error.message}`);
+    },
+  });
+  
+  const handleDownloadPDF = () => {
+    generatePDFMutation.mutate({ analysisId });
+  };
 
   if (isLoading) {
     return (
@@ -66,6 +99,22 @@ export default function AnalysisDetail() {
           <div className="flex items-center gap-2">
             <Brain className="h-6 w-6 text-primary" />
             <span className="text-xl font-bold">Analysis Results</span>
+          </div>
+          <div className="ml-auto">
+            {data?.analysis.status === "completed" && (
+              <Button
+                onClick={handleDownloadPDF}
+                disabled={generatePDFMutation.isPending}
+                className="gap-2"
+              >
+                {generatePDFMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Download className="h-4 w-4" />
+                )}
+                Download PDF Report
+              </Button>
+            )}
           </div>
         </div>
       </header>

@@ -191,6 +191,40 @@ export const appRouter = router({
         failed: 0,
       };
     }),
+
+    generatePDF: protectedProcedure
+      .input(z.object({ analysisId: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        const analysis = await db.getAnalysisById(input.analysisId);
+        if (!analysis || analysis.userId !== ctx.user.id) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Analysis not found' });
+        }
+
+        const resume = await db.getResumeById(analysis.resumeId);
+        if (!resume) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Resume not found' });
+        }
+
+        const cisState = await db.getCisStateByAnalysisId(input.analysisId);
+        const cisStates = cisState ? [cisState] : [];
+        
+        const { generateAnalysisReportPDF } = await import('./pdfGenerator');
+        const pdfBytes = await generateAnalysisReportPDF({
+          analysis,
+          userName: ctx.user.name || ctx.user.email || 'User',
+          resumeFileName: resume.filename,
+          cisStates: cisStates.map((state: any) => ({
+            passNumber: state.passNumber,
+            passName: state.passName,
+            output: state.output || '',
+            metadata: state.metadata || {},
+          })),
+        });
+
+        // Convert Uint8Array to base64 for transmission
+        const base64 = Buffer.from(pdfBytes).toString('base64');
+        return { pdfBase64: base64 };
+      }),
   }),
 
   // ============= XANO INTEGRATION =============
