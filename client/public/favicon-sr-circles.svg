@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Orange background -->
+  <rect width="512" height="512" fill="#FC6A00"/>
+  
+  <!-- Concentric circles - white with varying opacity (outermost to innermost) -->
+  <circle cx="256" cy="256" r="248" stroke="white" stroke-width="3" fill="none" opacity="0.1"/>
+  <circle cx="256" cy="256" r="220" stroke="white" stroke-width="3" fill="none" opacity="0.4"/>
+  <circle cx="256" cy="256" r="192" stroke="white" stroke-width="3" fill="none" opacity="0.6"/>
+  <circle cx="256" cy="256" r="164" stroke="white" stroke-width="3" fill="none" opacity="1"/>
+  
+  <!-- SR Letters -->
+  <text x="256" y="290" 
+        font-family="Arial, Helvetica, sans-serif" 
+        font-size="160" 
+        font-weight="bold" 
+        fill="white" 
+        text-anchor="middle">SR</text>
+</svg>

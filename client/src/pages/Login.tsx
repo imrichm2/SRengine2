@@ -22,14 +22,11 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#CEFF6D]/20 via-white to-[#FC6A00]/20 p-4">
       <div className="w-full max-w-md space-y-8">
         {/* Logo and Branding */}
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-4">
           <div className="flex justify-center mb-4">
-            <div className="h-16 w-16 bg-gradient-to-br from-[#CEFF6D] to-[#FC6A00] rounded-2xl flex items-center justify-center shadow-lg">
-              <Brain className="h-10 w-10 text-white" />
-            </div>
+            <img src="/Group15(1).png" alt="StayRelevant" className="h-16" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Resume AI Analyzer</h1>
-          <p className="text-gray-600">Stay Relevant in the Age of AI</p>
+          <p className="text-gray-600 text-lg">Stay Relevant in the Age of AI</p>
         </div>
 
         {/* Main Login Card */}

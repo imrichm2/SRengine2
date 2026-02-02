@@ -14,8 +14,7 @@ export default function Home() {
       <header className="border-b bg-card">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-2">
-            <Brain className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold">Resume AI Analyzer</span>
+            <img src="/LogoSVG.svg" alt="StayRelevant" className="h-8" style={{ '--logo-color': 'var(--primary)' } as React.CSSProperties} />
           </div>
           <nav className="flex items-center gap-4">
             {isAuthenticated ? (
@@ -42,8 +41,14 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-b from-background to-muted">
-        <div className="container">
+      <section className="py-20 bg-gradient-to-b from-background to-muted relative overflow-hidden">
+        {/* Decorative Circles */}
+        <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-4 border-[#CEFF6D]/30 opacity-50"></div>
+        <div className="absolute top-20 left-20 w-24 h-24 rounded-full border-2 border-[#FC6A00]/20 opacity-40"></div>
+        <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full border-4 border-[#FC6A00]/30 opacity-50"></div>
+        <div className="absolute bottom-20 right-20 w-28 h-28 rounded-full border-2 border-[#CEFF6D]/20 opacity-40"></div>
+        
+        <div className="container relative z-10">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h1 className="text-5xl font-bold tracking-tight">
               Stay Relevant in the <span className="text-primary">Age of AI</span>
@@ -149,8 +154,14 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#CEFF6D] to-[#FC6A00] text-gray-900">
-        <div className="container text-center space-y-6">
+      <section className="py-20 bg-gradient-to-r from-[#CEFF6D] to-[#FC6A00] text-gray-900 relative overflow-hidden">
+        {/* Decorative Circles */}
+        <div className="absolute top-5 left-5 w-24 h-24 rounded-full border-2 border-white/30"></div>
+        <div className="absolute top-10 left-10 w-16 h-16 rounded-full border border-white/20"></div>
+        <div className="absolute bottom-5 right-5 w-32 h-32 rounded-full border-2 border-white/30"></div>
+        <div className="absolute bottom-10 right-10 w-20 h-20 rounded-full border border-white/20"></div>
+        
+        <div className="container text-center space-y-6 relative z-10">
           <h2 className="text-4xl font-bold">Ready to Analyze Your Career?</h2>
           <p className="text-lg opacity-90 max-w-2xl mx-auto">
             Upload your resume and get instant insights powered by advanced AI analysis
@@ -173,9 +184,15 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t py-8">
-        <div className="container text-center text-sm text-muted-foreground">
-          <p>© 2026 Resume AI Analyzer. Powered by advanced AI technology.</p>
+      <footer className="border-t py-8 bg-card">
+        <div className="container">
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">Powered by</span>
+              <img src="/LogoSVG.svg" alt="StayRelevant" className="h-6" style={{ '--logo-color': 'var(--primary)' } as React.CSSProperties} />
+            </div>
+            <p className="text-xs text-muted-foreground">© 2026 StayRelevant.work. All rights reserved.</p>
+          </div>
         </div>
       </footer>
     </div>

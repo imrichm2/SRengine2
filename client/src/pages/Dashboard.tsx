@@ -124,8 +124,7 @@ export default function Dashboard() {
         <div className="container flex h-16 items-center justify-between">
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
-              <Brain className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">Resume AI Analyzer</span>
+              <img src="/LogoSVG.svg" alt="StayRelevant" className="h-8" style={{ '--logo-color': 'var(--primary)' } as React.CSSProperties} />
             </div>
           </Link>
           <div className="flex items-center gap-4">
