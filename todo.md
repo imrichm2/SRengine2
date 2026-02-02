@@ -107,3 +107,17 @@
 - [x] Create seed script for prompt registry
 - [x] Populate database with production-ready prompts
 - [x] Integrate RAG grounded data placeholders in prompts
+
+## End-to-End Pipeline Testing
+- [ ] Create sample resume for testing
+- [ ] Upload resume through the UI
+- [ ] Verify all 7 passes execute successfully
+- [ ] Review RAG data injection in analysis
+- [ ] Check CIS state accumulation across passes
+- [ ] Verify final report quality and formatting
+- [ ] Fix any issues discovered during testing
+
+## UI Improvement: Prompt Summaries
+- [x] Add description summaries to existing prompts in database
+- [x] Update AdminPanel to display prompt summaries on tiles
+- [x] Test updated UI in browser
