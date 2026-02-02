@@ -187,10 +187,7 @@ export default function Home() {
       <footer className="border-t py-8 bg-card">
         <div className="container">
           <div className="flex flex-col items-center gap-4">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">Powered by</span>
-              <img src="/LogoSVG.svg" alt="StayRelevant" className="h-6" style={{ '--logo-color': 'var(--primary)' } as React.CSSProperties} />
-            </div>
+            <img src="/LogoSVG.svg" alt="StayRelevant" className="h-6" style={{ '--logo-color': 'var(--primary)' } as React.CSSProperties} />
             <p className="text-xs text-muted-foreground">© 2026 StayRelevant.work. All rights reserved.</p>
           </div>
         </div>
