@@ -9,11 +9,13 @@ import Dashboard from "./pages/Dashboard";
 import AnalysisDetail from "./pages/AnalysisDetail";
 import AdminPanel from "./pages/AdminPanel";
 import Profile from "./pages/Profile";
+import Login from "./pages/Login";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/login"} component={Login} />
       <Route path={"/dashboard"} component={Dashboard} />
       <Route path={"/analysis/:id"} component={AnalysisDetail} />
       <Route path={"/admin"} component={AdminPanel} />
