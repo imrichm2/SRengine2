@@ -173,3 +173,9 @@
 - [x] Replace all green icons with SR orange (#FC6A00)
 - [x] Update gradient references to use orange consistently
 - [x] Test all pages for color consistency
+
+## Brand Color Refinement
+- [x] Replace all red text with exact #FC6A00
+- [x] Replace all red icons with exact #FC6A00
+- [x] Update CTA button text to #CEFF6D for contrast
+- [x] Test all pages for color accuracy

@@ -59,13 +59,13 @@ export default function Home() {
             </p>
             {isAuthenticated ? (
               <Link href="/dashboard">
-                <Button size="lg" className="gap-2">
+                <Button size="lg" className="gap-2 text-[#CEFF6D]">
                   Go to Dashboard <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
             ) : (
               <a href={getLoginUrl()}>
-                <Button size="lg" className="gap-2">
+                <Button size="lg" className="gap-2 text-[#CEFF6D]">
                   Get Started Free <ArrowRight className="h-4 w-4" />
                 </Button>
               </a>

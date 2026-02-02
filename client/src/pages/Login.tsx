@@ -78,7 +78,7 @@ export default function Login() {
             </div>
 
             {/* Sign In Button */}
-            <Button onClick={handleLogin} className="w-full bg-[#FC6A00] hover:bg-[#FC6A00]/90 text-white font-semibold shadow-lg" size="lg">
+            <Button onClick={handleLogin} className="w-full bg-[#FC6A00] hover:bg-[#FC6A00]/90 text-[#CEFF6D] font-semibold shadow-lg" size="lg">
               Continue to Sign In
             </Button>
 

@@ -101,7 +101,7 @@ export default function Dashboard() {
       case "processing":
         return <Loader2 className="h-5 w-5 text-blue-500 animate-spin" />;
       case "failed":
-        return <XCircle className="h-5 w-5 text-red-500" />;
+        return <XCircle className="h-5 w-5 text-[#FC6A00]" />;
       default:
         return <Clock className="h-5 w-5 text-yellow-500" />;
     }
