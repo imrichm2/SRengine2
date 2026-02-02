@@ -62,8 +62,15 @@ export default function Dashboard() {
       const buffer = await file.arrayBuffer();
       const fileKey = `resumes/${user!.id}/${Date.now()}-${file.name}`;
       
-      // Note: In real implementation, this would be done server-side
-      // For now, we'll simulate the upload
+      // Extract text from file
+      let extractedText = "";
+      if (file.type === "text/plain" || file.name.endsWith(".txt")) {
+        extractedText = await file.text();
+      } else {
+        // For PDF/DOCX, extraction will be done server-side
+        extractedText = "";
+      }
+      
       toast.info("Uploading resume...");
       
       // Create resume record
@@ -73,13 +80,11 @@ export default function Dashboard() {
         fileKey,
         mimeType: file.type,
         fileSize: file.size,
+        extractedText: extractedText || undefined,
       });
 
-      // Start analysis
-      await createAnalysisMutation.mutateAsync({
-        resumeId: resume.id,
-        isPremium: false,
-      });
+      // Analysis is now automatically started by the backend
+      // No need to manually trigger it
 
     } catch (error) {
       toast.error("Failed to upload resume");

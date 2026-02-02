@@ -226,14 +226,14 @@ export default function AnalysisDetail() {
               </TabsContent>
 
               <TabsContent value="skills" className="space-y-4">
-                {cisState.pass1Skills && (
+                {cisState.pass1Skills && cisState.pass1Skills.skills && (
                   <Card>
                     <CardHeader>
-                      <CardTitle>Extracted Skills</CardTitle>
+                      <CardTitle>Extracted Skills & Behavioral Traits</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="flex flex-wrap gap-2">
-                        {cisState.pass1Skills.map((skill: string, i: number) => (
+                        {cisState.pass1Skills.skills.map((skill: string, i: number) => (
                           <Badge key={i} variant="secondary">{skill}</Badge>
                         ))}
                       </div>

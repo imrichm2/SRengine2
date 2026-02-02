@@ -124,10 +124,32 @@ export const appRouter = router({
         extractedText: z.string().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
-        return db.createResume({
+        const resume = await db.createResume({
           ...input,
           userId: ctx.user.id,
         });
+
+        // Automatically create and start analysis
+        const analysis = await db.createAnalysis({
+          userId: ctx.user.id,
+          resumeId: resume.id,
+          isPremium: false,
+          paymentId: null,
+          status: "processing",
+          currentPass: 0,
+        });
+
+        await db.createCisState({
+          analysisId: analysis.id,
+        });
+
+        // Trigger processing engine asynchronously (don't await)
+        const { executeAnalysis } = await import('./processingEngine');
+        executeAnalysis(analysis.id).catch((error: any) => {
+          console.error(`[Analysis ${analysis.id}] Processing failed:`, error);
+        });
+
+        return { resume, analysis };
       }),
   }),
 

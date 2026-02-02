@@ -87,7 +87,7 @@ export const cisStates = mysqlTable("cisStates", {
   analysisId: int("analysisId").notNull().unique(), // One CIS per analysis
   
   // Pass 1: Skills Extraction
-  pass1Skills: json("pass1Skills").$type<string[]>(), // Extracted skills list
+  pass1Skills: json("pass1Skills").$type<{ skills: string[] }>(), // Extracted skills list
   pass1RawOutput: text("pass1RawOutput"),
   
   // Pass 2: Experience Analysis

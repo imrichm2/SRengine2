@@ -136,3 +136,9 @@
 - [x] Add backend endpoint for PDF generation
 - [x] Add download button to analysis detail page
 - [x] Test PDF generation with sample analysis
+
+## Auto-Start Analysis After Upload
+- [x] Modify resume upload endpoint to trigger analysis automatically
+- [x] Import and call processing engine after resume creation
+- [x] Update analysis status to "processing" immediately
+- [x] Test automatic analysis flow with real resume
