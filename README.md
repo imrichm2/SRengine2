@@ -31,7 +31,7 @@ A comprehensive resume analysis platform powered by AI that helps professionals 
 
 - **Framework**: Express.js with tRPC for type-safe API
 - **Database**: MySQL/TiDB with Drizzle ORM
-- **Authentication**: Manus OAuth with session management
+- **Authentication**: OAuth with session management
 - **File Storage**: AWS S3 for resume storage
 - **AI Integration**: Built-in LLM service with structured output support
 - **Payment**: Stripe for premium features
@@ -82,14 +82,14 @@ The following environment variables are automatically configured:
 - `JWT_SECRET`: Session cookie signing secret
 - `STRIPE_SECRET_KEY`: Stripe API secret key
 - `STRIPE_WEBHOOK_SECRET`: Stripe webhook signing secret
-- `BUILT_IN_FORGE_API_KEY`: Manus LLM API key
+- `BUILT_IN_FORGE_API_KEY`: LLM API key
 - `OWNER_OPEN_ID`: Admin user identifier
 
 ## Usage Guide
 
 ### For Users
 
-1. **Sign In**: Click "Sign In" to authenticate with Manus OAuth
+1. **Sign In**: Click "Sign In" to authenticate
 2. **Upload Resume**: Go to Dashboard and upload your resume (PDF, DOCX, or TXT)
 3. **Start Analysis**: Analysis begins automatically after upload
 4. **View Results**: Monitor progress and view detailed results when complete
@@ -116,7 +116,7 @@ The following environment variables are automatically configured:
 ### Webhook Endpoints
 
 - `POST /api/stripe/webhook`: Stripe payment event handler
-- `POST /api/oauth/callback`: Manus OAuth callback
+- `POST /api/oauth/callback`: OAuth callback
 
 ## Development
 
@@ -160,7 +160,7 @@ drizzle/
 
 ## Deployment
 
-### Manus Hosting (Recommended)
+### Cloud Hosting (Recommended)
 
 1. Create a checkpoint: The application automatically saves checkpoints
 2. Click "Publish" in the Management UI
@@ -169,7 +169,7 @@ drizzle/
 
 ### External Hosting
 
-If deploying to external platforms (Railway, Render, etc.), note that compatibility issues may arise. Manus provides built-in hosting with custom domain support.
+If deploying to external platforms (Railway, Render, etc.), note that compatibility issues may arise. StayRelevant provides built-in hosting with custom domain support.
 
 ## Stripe Integration
 
@@ -200,7 +200,7 @@ The Xano client automatically stores analysis results to the configured external
 
 ## Security Considerations
 
-- All user authentication is handled by Manus OAuth
+- All user authentication is handled via OAuth
 - Session cookies are HTTP-only and secure
 - Admin access is restricted by role-based checks
 - File uploads are validated for type and size
@@ -236,4 +236,4 @@ Proprietary - All rights reserved
 
 ## Support
 
-For technical support or questions, visit https://help.manus.im
+For technical support or questions, visit https://stayrelevant.ai/support
