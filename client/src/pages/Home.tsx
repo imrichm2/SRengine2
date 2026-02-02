@@ -149,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-primary text-primary-foreground">
+      <section className="py-20 bg-gradient-to-r from-[#CEFF6D] to-[#FC6A00] text-gray-900">
         <div className="container text-center space-y-6">
           <h2 className="text-4xl font-bold">Ready to Analyze Your Career?</h2>
           <p className="text-lg opacity-90 max-w-2xl mx-auto">

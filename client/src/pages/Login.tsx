@@ -19,12 +19,12 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#CEFF6D]/20 via-white to-[#FC6A00]/20 p-4">
       <div className="w-full max-w-md space-y-8">
         {/* Logo and Branding */}
         <div className="text-center space-y-2">
           <div className="flex justify-center mb-4">
-            <div className="h-16 w-16 bg-blue-600 rounded-2xl flex items-center justify-center">
+            <div className="h-16 w-16 bg-gradient-to-br from-[#CEFF6D] to-[#FC6A00] rounded-2xl flex items-center justify-center shadow-lg">
               <Brain className="h-10 w-10 text-white" />
             </div>
           </div>
@@ -44,8 +44,8 @@ export default function Login() {
             {/* Features List */}
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <div className="h-10 w-10 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
-                  <Brain className="h-5 w-5 text-blue-600" />
+                <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-[#CEFF6D]/30 to-[#FC6A00]/30 flex items-center justify-center flex-shrink-0">
+                  <Brain className="h-5 w-5 text-[#FC6A00]" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-sm">7-Pass AI Analysis</h3>
@@ -81,7 +81,7 @@ export default function Login() {
             </div>
 
             {/* Sign In Button */}
-            <Button onClick={handleLogin} className="w-full" size="lg">
+            <Button onClick={handleLogin} className="w-full bg-gradient-to-r from-[#CEFF6D] to-[#FC6A00] hover:from-[#CEFF6D]/90 hover:to-[#FC6A00]/90 text-gray-900 font-semibold shadow-lg" size="lg">
               Continue to Sign In
             </Button>
 
@@ -95,7 +95,7 @@ export default function Login() {
         {/* Footer */}
         <p className="text-center text-sm text-gray-600">
           Don't have an account?{" "}
-          <button onClick={handleLogin} className="text-blue-600 hover:underline font-medium">
+          <button onClick={handleLogin} className="text-[#FC6A00] hover:underline font-medium">
             Sign up for free
           </button>
         </p>
