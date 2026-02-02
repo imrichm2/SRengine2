@@ -193,3 +193,7 @@
 - [x] Show real-time progress updates during analysis
 - [x] Add visual indicators for completed, current, and pending stages
 - [x] Test progress bar with different analysis states
+
+## GitHub Integration
+- [ ] Connect repository to GitHub
+- [ ] Push code to https://github.com/imrichm2/SRengine
